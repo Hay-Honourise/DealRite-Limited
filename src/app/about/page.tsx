@@ -2,27 +2,27 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { 
-  Target, 
-  Compass, 
-  ShieldCheck, 
-  Gem, 
-  Sparkles, 
-  CheckCircle2, 
-  Lightbulb, 
-  TrendingUp, 
-  Users, 
-  MapPin, 
+import {
+  Target,
+  Compass,
+  ShieldCheck,
+  Gem,
+  Sparkles,
+  CheckCircle2,
+  Lightbulb,
+  TrendingUp,
+  Users,
+  MapPin,
   Award,
   ChevronRight
 } from 'lucide-react'
 
 // Team Member Card sub-component
-function TeamMemberCard({ 
-  name, 
-  role, 
+function TeamMemberCard({
+  name,
+  role,
   image
-}: { 
+}: {
   name: string
   role: string
   image: string
@@ -30,10 +30,10 @@ function TeamMemberCard({
   return (
     <div className="bg-white rounded-3xl p-6 shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
       <div className="aspect-square w-full rounded-2xl overflow-hidden relative mb-6 bg-slate-50 border border-slate-100 shadow-inner">
-        <Image 
-          src={image} 
-          alt={name} 
-          fill 
+        <Image
+          src={image}
+          alt={name}
+          fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
           className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
@@ -131,7 +131,7 @@ export default function AboutPage() {
     {
       name: 'David Precious Imebong',
       role: 'Customer Relations Officer',
-      image: '/precious.jpeg',
+      image: '/precious2.jpeg',
       fallback: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?fit=crop&w=400&h=400&q=80'
     },
     {
@@ -151,6 +151,12 @@ export default function AboutPage() {
       role: 'Allocation Officer',
       image: '/thomas.jpeg',
       fallback: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?fit=crop&w=400&h=400&q=80'
+    },
+    {
+      name: 'Razaq Hammed Abiola (Hay-Honourise)',
+      role: 'Senior Software Engineer',
+      image: '/Razaq.jpeg',
+      fallback: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=400&h=400&q=80'
     }
   ]
 
@@ -172,11 +178,11 @@ export default function AboutPage() {
 
       {/* Story & Image Section */}
       <section className="py-20">
-        <div className="container mx-auto px-4 md:px-8 max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
+        <div className="container mx-auto px-4 md:px-8 max-w-7xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
             {/* Left Column: Origin Story Text */}
-            <div className="lg:col-span-7 space-y-6 text-slate-600 leading-relaxed text-base md:text-lg">
+            <div className="lg:col-span-6 space-y-6 text-slate-600 leading-relaxed text-base md:text-lg">
               <p className="font-semibold text-[#000000] text-lg md:text-xl border-l-4 border-[#FC6600] pl-4">
                 Founded on September 8, 2025, DealRite was established with a simple but powerful goal: to help people make smarter real estate decisions and build lasting wealth through opportunities they can trust.
               </p>
@@ -195,13 +201,14 @@ export default function AboutPage() {
             </div>
 
             {/* Right Column: Custom Property Image */}
-            <div className="lg:col-span-5 relative h-[450px] md:h-[550px] w-full rounded-3xl overflow-hidden shadow-2xl border border-slate-100 bg-slate-50">
-              <Image 
-                src="/groupa.png"
+            <div className="lg:col-span-6 w-full rounded-3xl overflow-hidden shadow-2xl border border-slate-100 bg-slate-50">
+              <Image
+                src="/groupa2.jpeg"
                 alt="DealRite Group Photo"
-                fill
-                sizes="(max-width: 768px) 100vw, 40vw"
-                className="object-cover"
+                width={2560}
+                height={1760}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="w-full h-auto object-contain block"
                 priority
               />
             </div>
@@ -231,7 +238,7 @@ export default function AboutPage() {
       <section className="py-20 bg-slate-50 border-t border-b border-slate-100">
         <div className="container mx-auto px-4 md:px-8 max-w-5xl">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            
+
             {/* Mission card */}
             <div className="bg-white p-8 md:p-10 rounded-3xl shadow-lg border border-slate-100 relative group overflow-hidden">
               <div className="absolute top-0 right-0 w-24 h-24 bg-[#FC6600]/5 rounded-bl-full transition-all duration-300 group-hover:scale-110"></div>
@@ -304,7 +311,7 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
             {team.map((member, idx) => (
-              <TeamMemberCard 
+              <TeamMemberCard
                 key={idx}
                 name={member.name}
                 role={member.role}

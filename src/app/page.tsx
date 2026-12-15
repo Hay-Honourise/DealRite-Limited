@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { ArrowRight, ShieldCheck, Zap, Heart, Home, MapPin, Search, Play, X, Star, Send, CheckCircle, AlertCircle } from 'lucide-react'
+import { ArrowRight, ShieldCheck, Zap, Heart, Home, MapPin, Search, Play, X, Star, Send, CheckCircle, AlertCircle, Sparkles, Calendar } from 'lucide-react'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -10,10 +10,29 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 export default function HomePage() {
   const [isVideoOpen, setIsVideoOpen] = useState(false)
+  const [isAnniversaryOpen, setIsAnniversaryOpen] = useState(false)
   const [firstName, setFirstName] = useState('')
   const [email, setEmail] = useState('')
   const [subscribeStatus, setSubscribeStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [subscribeMessage, setSubscribeMessage] = useState('')
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsAnniversaryOpen(true)
+    }, 7000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
+    if (!isAnniversaryOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsAnniversaryOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isAnniversaryOpen])
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -146,6 +165,121 @@ export default function HomePage() {
           </button>
         </div>
       </section>
+
+      {/* 1st Anniversary Modal */}
+      <AnimatePresence>
+        {isAnniversaryOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setIsAnniversaryOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="anniversary-modal-title"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-4xl my-auto rounded-3xl overflow-hidden bg-white shadow-2xl border border-white/15 ring-1 ring-black/10 grid grid-cols-1 md:grid-cols-12"
+            >
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={() => setIsAnniversaryOpen(false)}
+                aria-label="Close anniversary modal"
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-[#FC6600] text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-200 hover:rotate-90 cursor-pointer shadow-lg focus:outline-none focus:ring-2 focus:ring-[#FC6600]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              {/* Left Pane: Full Anniversary Artwork */}
+              <div className="md:col-span-7 bg-gradient-to-br from-orange-50/80 via-white to-amber-50/70 p-4 sm:p-6 flex items-center justify-center">
+                <div className="w-full rounded-2xl overflow-hidden shadow-md border border-orange-100/80 bg-white">
+                  <Image
+                    src="/1year.jpeg"
+                    alt="DealRite Realty Limited 1 Year Anniversary"
+                    width={900}
+                    height={1080}
+                    sizes="(max-width: 768px) 92vw, 480px"
+                    className="w-full h-auto max-h-[60vh] md:max-h-[78vh] object-contain mx-auto block"
+                    priority
+                  />
+                </div>
+              </div>
+
+              {/* Right Pane: Executive Message & Actions */}
+              <div className="md:col-span-5 bg-[#0c1d33] text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute -top-24 -right-24 w-56 h-56 bg-[#FC6600]/20 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute -bottom-24 -left-24 w-56 h-56 bg-[#FFBF00]/10 rounded-full blur-3xl pointer-events-none" />
+
+                <div className="relative z-10 space-y-5">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FC6600]/15 border border-[#FC6600]/35 text-[#FFBF00] text-xs font-extrabold uppercase tracking-widest">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>1st Year Milestone</span>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <h2
+                      id="anniversary-modal-title"
+                      className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-white"
+                    >
+                      Celebrating 1 Year of Real Value
+                    </h2>
+                    <p className="text-slate-300 text-sm leading-relaxed">
+                      Thank you to our valued clients, investors, and sales partners for making our first year extraordinary—building lands, dreams, and lasting wealth together.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2.5 pt-2 border-t border-slate-800/90 text-xs font-medium text-slate-200">
+                    <div className="flex items-center gap-2.5">
+                      <CheckCircle className="w-4 h-4 text-[#FFBF00] shrink-0" />
+                      <span>Verified Titles &amp; Instant Physical Allocations</span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <CheckCircle className="w-4 h-4 text-[#FFBF00] shrink-0" />
+                      <span>High-Growth Residential &amp; Agro-Real Estate</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="relative z-10 space-y-3 pt-6 mt-6 border-t border-slate-800/90">
+                  <Link
+                    href="/projects"
+                    onClick={() => setIsAnniversaryOpen(false)}
+                    className="w-full bg-gradient-to-r from-[#FC6600] to-orange-500 hover:brightness-110 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg shadow-orange-600/25 transition flex items-center justify-center gap-2 text-sm"
+                  >
+                    Explore Our Projects <ArrowRight className="w-4 h-4" />
+                  </Link>
+
+                  <Link
+                    href="https://surveyheart.com/form/6a55732b49d3efd14c713a53"
+                    target="_blank"
+                    onClick={() => setIsAnniversaryOpen(false)}
+                    className="w-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold py-3 px-5 rounded-xl transition flex items-center justify-center gap-2 text-sm"
+                  >
+                    <Calendar className="w-4 h-4 text-[#FFBF00]" />
+                    Book A Free Inspection
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsAnniversaryOpen(false)}
+                    className="w-full text-center text-xs font-semibold text-slate-400 hover:text-white transition pt-1 cursor-pointer"
+                  >
+                    Continue to Website
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Video Modal */}
       <AnimatePresence>
