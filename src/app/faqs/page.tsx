@@ -12,7 +12,7 @@ type FAQType = {
 
 const coastalFAQs: FAQType[] = [
   { question: "Who is the developer of Coastal Residence?", answer: "The Project is developed by DealRite Realty Limited: also developer of OwnFarm Estate." },
-  { question: "Where is Coastal Residence located?", answer: "Moniya, Ibadan, Oyo State - precisely at Ajobo, Moniya." },
+  { question: "Where is Coastal Residence located?", answer: "Moniya — Iseyin Road, Ibadan, Oyo State, Nigeria." },
   { question: "Are there any encumbrances on the land?", answer: "No. The land is free from government acquisition and any adverse claim." },
   { question: "What type of Title does DEALRITE REALTY LIMITED have on the land?", answer: "Coastal Residence comes with a Registered Survey." },
   { question: "Is the road to the Property motorable?", answer: "Yes, Coastal Residence is accessible via Moniya Road, a motorable and developed route." },
@@ -291,7 +291,7 @@ export default function FAQsPage() {
               </div>
             </div>
 
-            {/* DealRite OwnFarm Section */}
+            {/* OwnFarm Estate Section */}
             <div id="ownfarm" className="relative scroll-mt-28">
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
@@ -299,7 +299,7 @@ export default function FAQsPage() {
                 </div>
                 <div className="flex-grow">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <h2 className="text-3xl font-bold text-slate-900">DealRite OwnFarm (Phase 2)</h2>
+                    <h2 className="text-3xl font-bold text-slate-900">OwnFarm Estate (Phase 2)</h2>
                     <span className="bg-green-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">
                       Currently Selling
                     </span>
@@ -311,7 +311,7 @@ export default function FAQsPage() {
               <div className="mb-8 rounded-2xl overflow-hidden shadow-md border border-slate-100 max-w-xl mx-auto">
                 <Image 
                   src="/ownfarm_phase2.jpg" 
-                  alt="DealRite OwnFarm (Phase 2)" 
+                  alt="OwnFarm Estate (Phase 2)" 
                   width={1000} 
                   height={500} 
                   className="w-full h-48 md:h-56 object-cover hover:scale-105 transition-transform duration-500"
@@ -337,7 +337,7 @@ export default function FAQsPage() {
               </div>
             </div>
 
-            {/* DealRite OwnFarm Phase 1 Section */}
+            {/* OwnFarm Estate Phase 1 Section */}
             <div id="ownfarm-phase1" className="relative scroll-mt-28 border-t border-slate-200 pt-16">
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-12 h-12 bg-slate-100 text-slate-600 rounded-xl flex items-center justify-center shrink-0 shadow-sm">
@@ -345,7 +345,7 @@ export default function FAQsPage() {
                 </div>
                 <div className="flex-grow">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <h2 className="text-3xl font-bold text-slate-900">DealRite OwnFarm (Phase 1)</h2>
+                    <h2 className="text-3xl font-bold text-slate-900">OwnFarm Estate (Phase 1)</h2>
                     <span className="bg-slate-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">
                       Sold Out
                     </span>
@@ -357,7 +357,7 @@ export default function FAQsPage() {
               <div className="mb-8 rounded-2xl overflow-hidden shadow-md border border-slate-100 max-w-xl mx-auto filter grayscale">
                 <Image 
                   src="/ownfarm_soldout.jpg" 
-                  alt="DealRite OwnFarm (Phase 1) - Sold Out" 
+                  alt="OwnFarm Estate (Phase 1) - Sold Out" 
                   width={1000} 
                   height={500} 
                   className="w-full h-48 md:h-56 object-cover hover:scale-105 transition-transform duration-500"

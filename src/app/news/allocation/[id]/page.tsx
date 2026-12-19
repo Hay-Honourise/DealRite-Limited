@@ -61,7 +61,7 @@ export default function AllocationGalleryPage() {
       setFilteredGallery(coastalGallery)
       setTitle('Coastal Residence')
       setSubtitle('Milestone Event: Handing Over Dream Homes & Land Plots')
-      setLocation('Ajobo, Moniya, Ibadan, Oyo State')
+      setLocation('Moniya — Iseyin Road, Ibadan, Oyo State, Nigeria.')
       setDate('December 2025')
       setOriginalDriveLink('https://drive.google.com/drive/folders/1-Z9_yme9Lw4RfqG-tnkSNXkXU5WUQMJR')
       setDescription(
@@ -87,7 +87,7 @@ export default function AllocationGalleryPage() {
     } else if (id === 'ownfarm') {
       setGallery(ownfarmGallery)
       setFilteredGallery(ownfarmGallery)
-      setTitle('DealRite OwnFarm')
+      setTitle('OwnFarm Estate')
       setSubtitle('Agro-Investment Fulfillment: Empowering Sustainable Wealth')
       setLocation('Fiditi, Ibadan—Oyo Road, Oyo State')
       setDate('April 2026')
@@ -274,7 +274,7 @@ export default function AllocationGalleryPage() {
             <Calendar className="w-4 h-4" /> Book A Free Inspection.
           </Link>
           <a 
-            href="https://wa.me/2348110191956?text=Hi%20DealRite%20Realty,%20I%20am%20interested%20in%20booking%20an%20inspection%20and%20viewing%20plots."
+            href="https://wa.me/2348104528233?text=Hi%20DealRite%20Realty,%20I%20am%20interested%20in%20booking%20an%20inspection%20and%20viewing%20plots."
             target="_blank"
             rel="noopener noreferrer"
             className="px-8 py-4 bg-green-600 hover:bg-green-700 text-white font-extrabold rounded-full text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-green-600/20 active:scale-95"
@@ -282,7 +282,7 @@ export default function AllocationGalleryPage() {
             <MessageSquare className="w-4 h-4" /> Chat on WhatsApp
           </a>
           <a 
-            href="tel:+2348110191956"
+            href="tel:+2348104528233"
             className="px-8 py-4 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-full text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-slate-900/10 active:scale-95"
           >
             <Phone className="w-4 h-4" /> Call Allocation Officer

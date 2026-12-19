@@ -331,7 +331,7 @@ export default function HomePage() {
               <div className="relative w-full overflow-hidden shrink-0 bg-white border-b border-slate-100">
                 <Image 
                   src="/ownfarm_phase2.jpg"
-                  alt="DealRite OwnFarm (Phase 2)"
+                  alt="OwnFarm Estate (Phase 2)"
                   width={800}
                   height={1000}
                   className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
@@ -341,7 +341,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="p-8 flex flex-col flex-grow">
-                <h3 className="text-3xl font-bold text-slate-900 mb-4">DealRite OwnFarm (Phase 2)</h3>
+                <h3 className="text-3xl font-bold text-slate-900 mb-4">OwnFarm Estate (Phase 2)</h3>
                 <p className="text-slate-600 mb-6 leading-relaxed flex-grow">
                   Join the lucrative agricultural real estate sector. Purchase your farm plots and let us handle the farming to generate a solid ROI for you.
                 </p>
@@ -351,13 +351,6 @@ export default function HomePage() {
                     <div>
                       <h4 className="font-semibold text-slate-900">Location</h4>
                       <p className="text-sm text-slate-600">Fiditi, Ibadan - Oyo Rd, Oyo State.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Search className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-semibold text-slate-900">Meet Location & Time</h4>
-                      <p className="text-sm text-slate-600">Kilimanjaro, Ojoo, Ibadan<br/>Saturday, April 25th 2026 | 9AM PROMPT</p>
                     </div>
                   </div>
                 </div>
@@ -396,7 +389,7 @@ export default function HomePage() {
                     <MapPin className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
                     <div>
                       <h4 className="font-semibold text-slate-900">Location</h4>
-                      <p className="text-sm text-slate-600">Ajobo, Moniya, Ibadan.</p>
+                      <p className="text-sm text-slate-600">Moniya — Iseyin Road, Ibadan, Oyo State, Nigeria.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">

@@ -7,7 +7,7 @@ async function main() {
     data: {
       title: 'Coastal Residence',
       description: 'At Coastal Residence, life is easy and convenient. Smart home features, reliable security, and a great location mean you are always connected to what matters. Designed for comfort and everyday living. Whether you are looking for a home or an investment, Coastal Residence offers a secure, well-placed space where you can truly settle in and enjoy life.',
-      location: 'Olive Park Estate, Opposite LandWey Office, after Lagos Business School, Off Lekki-Epe Expressway, Lagos.',
+      location: 'Moniya — Iseyin Road, Ibadan, Oyo State, Nigeria.',
       price: 'Starting from ₦160M',
       status: 'Ongoing',
       features: JSON.stringify([

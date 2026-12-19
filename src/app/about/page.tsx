@@ -113,7 +113,7 @@ export default function AboutPage() {
     {
       name: 'Fatoye Ifeoluwa',
       role: 'Human Resources Manager',
-      image: '/fatoye.jpeg',
+      image: '/Fatoye1.jpeg',
       fallback: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?fit=crop&w=400&h=400&q=80'
     },
     {
@@ -123,38 +123,38 @@ export default function AboutPage() {
       fallback: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?fit=crop&w=400&h=400&q=80'
     },
     {
-      name: 'BOLARINWA MUHAMMED OLAMIDE',
-      role: 'PROJECT MANAGER',
-      image: '/bolarinwa.jpeg',
-      fallback: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?fit=crop&w=400&h=400&q=80'
-    },
-    {
       name: 'David Precious Imebong',
       role: 'Customer Relations Officer',
       image: '/precious2.jpeg',
       fallback: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?fit=crop&w=400&h=400&q=80'
     },
     {
-      name: 'Oreoluwa Rotimi Kolawole',
+      name: 'Oreoluwa Kolawole',
       role: 'Client Education Lead',
-      image: '/oreoluwa.jpeg',
+      image: '/oreoluwa1.jpeg',
       fallback: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=400&h=400&q=80'
     },
     {
       name: 'Esther Tolulope Akindele',
-      role: 'Admin Department',
-      image: '/esther.jpeg',
+      role: 'Media Head',
+      image: '/Adeniyi .jpeg',
       fallback: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?fit=crop&w=400&h=400&q=80'
     },
     {
-      name: 'Thomas Erioluwa Abraham',
-      role: 'Allocation Officer',
-      image: '/thomas.jpeg',
+      name: 'Ogunleye Oluwole',
+      role: 'Trainings and Communications Lead',
+      image: '/Ogunleye.jpeg',
       fallback: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?fit=crop&w=400&h=400&q=80'
     },
     {
+      name: 'Akindele Esther',
+      role: 'Team Welfare Manager',
+      image: '/akindele.jpeg',
+      fallback: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?fit=crop&w=400&h=400&q=80'
+    },
+    {
       name: 'Razaq Hammed Abiola (Hay-Honourise)',
-      role: 'Senior Software Engineer',
+      role: 'IT and System Manager',
       image: '/Razaq.jpeg',
       fallback: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=400&h=400&q=80'
     }
@@ -247,7 +247,7 @@ export default function AboutPage() {
               </div>
               <h2 className="text-2xl font-bold text-slate-900 mb-4">Our Mission</h2>
               <p className="text-slate-600 leading-relaxed font-medium">
-                We help young people and aspiring investors build wealth and secure their future through trusted real estate opportunities and professional guidance.
+                We empower young people and aspiring investors with accessible real estate opportunities, professional guidance and the knowledge they need to make informed property investment decisions, build wealth and secure their future.
               </p>
             </div>
 
@@ -259,7 +259,7 @@ export default function AboutPage() {
               </div>
               <h2 className="text-2xl font-bold text-slate-900 mb-4">Our Vision</h2>
               <p className="text-slate-600 leading-relaxed font-medium">
-                To be the most trusted real estate company empowering a generation to build lasting wealth through smart property investments.
+                To become a leading and most trusted real estate company, raising a generation of financially empowered young individuals through accessible property ownership and smart real estate investments.
               </p>
             </div>
 

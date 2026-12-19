@@ -84,6 +84,10 @@ ${formData.message || 'None provided.'}
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
+          whatsapp: formData.whatsapp,
+          interestedIn: selectedProjects.join(', '),
+          referredBy: formData.referredBy,
+          rawMessage: formData.message || 'None provided.',
           message: formattedMessage
         })
       })
@@ -133,8 +137,8 @@ ${formData.message || 'None provided.'}
                   </div>
                   <div>
                     <h4 className="font-bold text-white text-sm">Phone Contacts</h4>
-                    <p className="text-orange-100 mt-1 text-sm font-medium">+234 811 019 1956</p>
-                    <p className="text-orange-100 text-sm font-medium">+234 902 002 3672</p>
+                    <p className="text-orange-100 mt-1 text-sm font-medium">+234 810 452 8233</p>
+                    <p className="text-orange-100 text-sm font-medium">+234 802 899 8975</p>
                   </div>
                 </div>
 

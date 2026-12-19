@@ -9,10 +9,10 @@ import { Suspense } from 'react'
 const PROJECTS_DATA = [
   {
     id: 'ownfarm-phase2',
-    title: 'DealRite OwnFarm (Phase 2)',
+    title: 'OwnFarm Estate (Phase 2)',
     description: 'Join the lucrative agricultural real estate sector. Purchase your farm plots and let us handle the farming to generate a solid ROI for you.',
     location: 'Fiditi, Ibadan - Oyo Rd, Oyo State.',
-    detail: 'Kilimanjaro, Ojoo, Ibadan | Saturday, April 25th 2026 | 9AM PROMPT',
+    detail: '',
     status: 'selling', // 'selling' or 'sold'
     badge: 'Phase 2 - Currently Selling',
     type: 'Farm Estate',
@@ -24,7 +24,7 @@ const PROJECTS_DATA = [
     id: 'coastal',
     title: 'Coastal Residence',
     description: 'A premium residential project offering luxurious living. Designed for those who appreciate comfort, modern architecture, and a serene environment.',
-    location: 'Ajobo, Moniya, Ibadan.',
+    location: 'Moniya — Iseyin Road, Ibadan, Oyo State, Nigeria.',
     detail: 'Premium Modern Residential Homes',
     status: 'selling',
     badge: 'Pre-Launch - Currently Selling',
@@ -35,7 +35,7 @@ const PROJECTS_DATA = [
   },
   {
     id: 'ownfarm-phase1',
-    title: 'DealRite OwnFarm (Phase 1)',
+    title: 'OwnFarm Estate (Phase 1)',
     description: 'Our agricultural real estate Phase 1 project. Fully allocated and completed, bringing immediate satisfaction and return value to our early investors.',
     location: 'Fiditi, Ibadan - Oyo Rd, Oyo State.',
     detail: '100% Sold Out - Phase 1 Appreciation',
@@ -43,32 +43,6 @@ const PROJECTS_DATA = [
     badge: 'Sold Out',
     type: 'Farm Estate',
     image: '/ownfarm_soldout.jpg',
-    link: '#',
-    tagline: 'Delivered project'
-  },
-  {
-    id: 'golden-estate',
-    title: 'DealRite Golden Estate (Phase 1)',
-    description: 'Our flagship residential estate that sold out in record time. Home to hundreds of families who invested early and are now enjoying premium infrastructure.',
-    location: 'Elenusonso, Ido LGA, Ibadan, Oyo State.',
-    detail: 'Fully Allocated & Developed Gated Community',
-    status: 'sold',
-    badge: 'Sold Out',
-    type: 'Premium Plots',
-    image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-    link: '#',
-    tagline: 'Delivered project'
-  },
-  {
-    id: 'grandview',
-    title: 'Grand View Courts',
-    description: 'A premium boutique estate offering picturesque views and absolute serenity. Fully purchased and now entering structural construction phase.',
-    location: 'Arikuyeri, Moniya, Ibadan, Oyo State.',
-    detail: '100% Sold Out - Infrastructure Development On-going',
-    status: 'sold',
-    badge: 'Sold Out',
-    type: 'Luxury Residential',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
     link: '#',
     tagline: 'Delivered project'
   }
@@ -188,19 +162,21 @@ function ProjectsContent() {
                         <p className="text-sm text-slate-600">{project.location}</p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3">
-                      {isSold ? (
-                        <CheckCircle className="w-5 h-5 text-slate-500 shrink-0 mt-0.5" />
-                      ) : (
-                        <Search className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
-                      )}
-                      <div>
-                        <h4 className="font-bold text-slate-900 text-sm">
-                          {isSold ? 'Status Detail' : 'Meet Location & Time'}
-                        </h4>
-                        <p className="text-sm text-slate-600 whitespace-pre-line">{project.detail}</p>
+                    {project.detail && (
+                      <div className="flex items-start gap-3">
+                        {isSold ? (
+                          <CheckCircle className="w-5 h-5 text-slate-500 shrink-0 mt-0.5" />
+                        ) : (
+                          <Home className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
+                        )}
+                        <div>
+                          <h4 className="font-bold text-slate-900 text-sm">
+                            {isSold ? 'Status Detail' : 'Property Types'}
+                          </h4>
+                          <p className="text-sm text-slate-600 whitespace-pre-line">{project.detail}</p>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
 
                   {/* Actions */}
