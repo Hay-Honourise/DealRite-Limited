@@ -93,22 +93,10 @@ export default function AboutPage() {
       fallback: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?fit=crop&w=400&h=400&q=80'
     },
     {
-      name: 'Hammed Mustapha',
-      role: 'Director of Partnerships, Brands & Influence',
-      image: '/hammed.jpeg',
-      fallback: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=400&h=400&q=80'
-    },
-    {
       name: 'Oyebade Tosin (Investor Tee)',
       role: 'Director of Strategy, Growth & Investment',
       image: '/oyebade.jpeg',
       fallback: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?fit=crop&w=400&h=400&q=80'
-    },
-    {
-      name: 'Favour Adeniyi',
-      role: 'Head of Administration',
-      image: '/favour.jpeg',
-      fallback: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?fit=crop&w=400&h=400&q=80'
     },
     {
       name: 'Fatoye Ifeoluwa',
