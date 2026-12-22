@@ -307,7 +307,7 @@ export default function AboutPage() {
             icon: 'blockchain' as const
           }
         ],
-        portfolioUrl: 'https://hay-honourise.github.io/Abdulrazaq/'
+        portfolioUrl: 'https://myportfolio-ten-eosin.vercel.app/'
       }
     }
   ]

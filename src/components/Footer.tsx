@@ -162,7 +162,7 @@ export default function Footer() {
           <p>
             Designed by:{' '}
             <a 
-              href="https://hay-honourise.github.io/Abdulrazaq/" 
+              href="https://myportfolio-ten-eosin.vercel.app/" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="hover:text-orange-500 text-slate-400 font-medium transition-colors"
