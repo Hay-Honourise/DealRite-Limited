@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import { motion, AnimatePresence } from 'framer-motion'
 import {
   Target,
   Compass,
@@ -11,24 +12,64 @@ import {
   CheckCircle2,
   Lightbulb,
   TrendingUp,
-  Users,
-  MapPin,
-  Award,
-  ChevronRight
+  Code2,
+  Radio,
+  Blocks,
+  ExternalLink,
+  X,
+  MessageSquare
 } from 'lucide-react'
+
+type TeamProfile = {
+  alias?: string
+  headline: string
+  summary: string
+  highlights: {
+    title: string
+    description: string
+    icon: 'code' | 'radio' | 'blockchain'
+  }[]
+  portfolioUrl?: string
+}
+
+const PROFILE_ICONS = {
+  code: Code2,
+  radio: Radio,
+  blockchain: Blocks,
+}
 
 // Team Member Card sub-component
 function TeamMemberCard({
   name,
   role,
-  image
+  image,
+  profile
 }: {
   name: string
   role: string
   image: string
+  profile?: TeamProfile
 }) {
+  const [isOpen, setIsOpen] = useState(false)
+
   return (
-    <div className="bg-white rounded-3xl p-6 shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-1">
+    <div
+      className={`relative bg-white rounded-3xl p-6 shadow-lg border border-slate-100 hover:shadow-xl transition-all duration-300 group hover:-translate-y-1 ${
+        profile ? 'cursor-pointer hover:border-orange-200' : ''
+      } ${isOpen ? 'z-40' : 'z-0'}`}
+      onMouseEnter={() => profile && setIsOpen(true)}
+      onMouseLeave={() => profile && setIsOpen(false)}
+      onClick={() => profile && setIsOpen(prev => !prev)}
+      onFocus={() => profile && setIsOpen(true)}
+      onBlur={(e) => {
+        if (profile && !e.currentTarget.contains(e.relatedTarget as Node)) {
+          setIsOpen(false)
+        }
+      }}
+      tabIndex={profile ? 0 : undefined}
+      role={profile ? 'button' : undefined}
+      aria-expanded={profile ? isOpen : undefined}
+    >
       <div className="aspect-square w-full rounded-2xl overflow-hidden relative mb-6 bg-slate-50 border border-slate-100 shadow-inner">
         <Image
           src={image}
@@ -37,9 +78,106 @@ function TeamMemberCard({
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
           className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
+        {profile && (
+          <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider border border-white/15 shadow-sm">
+            <MessageSquare className="w-3 h-3 text-[#FFBF00]" />
+            <span>Message</span>
+          </div>
+        )}
       </div>
       <h3 className="font-extrabold text-slate-900 text-lg mb-1 leading-tight tracking-tight">{name}</h3>
       <p className="text-[#FC6600] text-sm font-semibold tracking-wide uppercase">{role}</p>
+
+      {/* Modern Hover Message Box */}
+      {profile && (
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.96 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              onClick={(e) => e.stopPropagation()}
+              className="absolute bottom-full left-0 right-0 sm:left-auto sm:right-0 md:left-0 md:right-auto lg:left-1/2 lg:-translate-x-1/2 pb-4 w-full sm:w-[330px] md:w-[350px] z-50"
+            >
+              <div className="relative rounded-2xl rounded-bl-md lg:rounded-bl-2xl bg-[#0c1d33] text-white shadow-2xl border border-slate-700/80 ring-1 ring-white/10">
+                {/* Speech-bubble pointer tail */}
+                <div className="hidden lg:block absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-[#0c1d33] border-r border-b border-slate-700/80 rotate-45" />
+                <div className="lg:hidden absolute -bottom-2 right-8 md:right-auto md:left-8 w-4 h-4 bg-[#0c1d33] border-r border-b border-slate-700/80 rotate-45" />
+
+                {/* Message Box Top Bar */}
+                <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800/90 bg-slate-900/60 rounded-t-2xl">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 border border-[#FC6600]/60">
+                      <Image
+                        src={image}
+                        alt={name}
+                        fill
+                        sizes="32px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                        <p className="text-xs font-bold text-white truncate">{name}</p>
+                      </div>
+                      <p className="text-[10px] text-[#FFBF00] font-semibold truncate">{profile.headline}</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    aria-label="Close message box"
+                    className="sm:hidden p-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {/* Chat Bubble Body */}
+                <div className="p-4 space-y-3">
+                  <div className="bg-white/10 border border-white/10 rounded-2xl rounded-tl-sm p-3.5 text-xs text-slate-100 leading-relaxed space-y-2.5">
+                    <p>{profile.summary}</p>
+                    <ul className="space-y-2 pt-1">
+                      {profile.highlights.map((item, i) => {
+                        const IconComponent = PROFILE_ICONS[item.icon]
+                        return (
+                          <li key={i} className="flex items-start gap-2.5">
+                            <span className="w-6 h-6 rounded-lg bg-[#FC6600]/20 text-[#FFBF00] flex items-center justify-center shrink-0 mt-0.5">
+                              <IconComponent className="w-3.5 h-3.5" />
+                            </span>
+                            <div>
+                              <span className="font-bold text-white block">{item.title}</span>
+                              <span className="text-[11px] text-slate-300 leading-snug block">{item.description}</span>
+                            </div>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+
+                  {/* Message Footer */}
+                  <div className="flex items-center justify-between text-[11px] px-1">
+                    <span className="text-slate-400 font-medium">IT &amp; System Manager</span>
+                    {profile.portfolioUrl && (
+                      <a
+                        href={profile.portfolioUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-bold text-[#FFBF00] hover:text-orange-400 transition-colors"
+                      >
+                        <span>Portfolio</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
     </div>
   )
 }
@@ -144,7 +282,33 @@ export default function AboutPage() {
       name: 'Razaq Hammed Abiola (Hay-Honourise)',
       role: 'IT and System Manager',
       image: '/Razaq.jpeg',
-      fallback: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=400&h=400&q=80'
+      fallback: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=400&h=400&q=80',
+      profile: {
+        headline: 'IT & System Manager • Software & Telecom Engineer',
+        summary:
+          'Multidisciplinary engineer leading DealRite’s digital platforms, system reliability, and modern web infrastructure.',
+        highlights: [
+          {
+            title: 'Full-Stack Web Developer',
+            description:
+              'Architects and builds scalable web applications, REST APIs, databases, and responsive user interfaces.',
+            icon: 'code' as const
+          },
+          {
+            title: 'RAN Engineer at Huawei',
+            description:
+              'Specializes in Radio Access Network engineering, telecom infrastructure deployment, and network optimization.',
+            icon: 'radio' as const
+          },
+          {
+            title: 'Blockchain Developer',
+            description:
+              'Develops smart contracts, decentralized applications, and secure Web3 integrations.',
+            icon: 'blockchain' as const
+          }
+        ],
+        portfolioUrl: 'https://hay-honourise.github.io/Abdulrazaq/'
+      }
     }
   ]
 
@@ -304,6 +468,7 @@ export default function AboutPage() {
                 name={member.name}
                 role={member.role}
                 image={member.image}
+                profile={member.profile}
               />
             ))}
           </div>
