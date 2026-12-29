@@ -16,7 +16,7 @@ const coastalFAQs: FAQType[] = [
   { question: "Are there any encumbrances on the land?", answer: "No. The land is free from government acquisition and any adverse claim." },
   { question: "What type of Title does DEALRITE REALTY LIMITED have on the land?", answer: "Coastal Residence comes with a Registered Survey." },
   { question: "Is the road to the Property motorable?", answer: "Yes, Coastal Residence is accessible via Moniya Road, a motorable and developed route." },
-  { question: "What are the Landmarks & Neighborhood?", answer: "Moniya Train Station, IITA Ibadan, Ojoo Bus Terminal, New Ibadan Inland Dry Port (Akinyele LGA)." },
+  { question: "What are the Landmarks & Neighborhood?", answer: "• Moniya Train Station\n• IITA Ibadan\n• University of Ibadan (UI)\n• Ojoo Bus Terminal\n• New Ibadan Inland Dry Port (Akinyele LGA)" },
   { question: "What are the plot sizes available at Coastal Residence?", answer: "250SQM | 500SQM | 1000SQM | 1500SQM | 3000SQM" },
   { question: "How much is Coastal Residence selling for?", answer: "250SQM - N750,000\n500SQM - N1,500,000\n1000SQM - N3,000,000\n1500SQM - N4,500,000\n3000SQM - N9,000,000" },
   { question: "What is the initial Deposit?", answer: "N200,000 for 250SQM\nN500,000 for 500SQM\nN1,000,000 for 1500SQM\nN2,000,000 for 3000SQM" },

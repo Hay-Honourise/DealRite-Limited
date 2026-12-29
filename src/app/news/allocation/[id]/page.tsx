@@ -68,7 +68,7 @@ export default function AllocationGalleryPage() {
         'At DealRite Realty Limited, we believe that Real Estate equals Real Value. The physical allocation ceremony for our premium Coastal Residence estate stands as a testament to this philosophy. Our clients and early investors celebrated taking physical possession of their premium layout plots, backed by fully executed Contracts of Sale, registered surveys, and authenticated deeds. Explore the details and highlights of our landmark physical allocation event below.'
       )
       setDocumentBadges(['Registered Survey', 'Free Deed of Agreement', 'Instant Physical Allocation', 'No Developmental Fee'])
-      setLandmarks(['Moniya Train Station', 'IITA Ibadan', 'Ojoo Bus Terminal', 'New Ibadan Inland Dry Port (Akinyele LGA)'])
+      setLandmarks(['Moniya Train Station', 'IITA Ibadan', 'University of Ibadan (UI)', 'Ojoo Bus Terminal', 'New Ibadan Inland Dry Port (Akinyele LGA)'])
       setPrices([
         { size: '250 SQM', price: '₦750,000' },
         { size: '500 SQM', price: '₦1,500,000' },
