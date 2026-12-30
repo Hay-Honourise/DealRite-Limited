@@ -70,11 +70,11 @@ export default function AllocationGalleryPage() {
       setDocumentBadges(['Registered Survey', 'Free Deed of Agreement', 'Instant Physical Allocation', 'No Developmental Fee'])
       setLandmarks(['Moniya Train Station', 'IITA Ibadan', 'University of Ibadan (UI)', 'Ojoo Bus Terminal', 'New Ibadan Inland Dry Port (Akinyele LGA)'])
       setPrices([
-        { size: '250 SQM', price: '₦750,000' },
-        { size: '500 SQM', price: '₦1,500,000' },
-        { size: '1000 SQM', price: '₦3,000,000' },
-        { size: '1500 SQM', price: '₦4,500,000' },
-        { size: '3000 SQM', price: '₦9,000,000' }
+        { size: '250 SQM / Half Plot', price: '₦750,000' },
+        { size: '500 SQM / 1 Plot', price: '₦1,500,000' },
+        { size: '1000 SQM / 2 Plots', price: '₦3,000,000' },
+        { size: '1500 SQM / Half Acre', price: '₦4,500,000' },
+        { size: '3000 SQM / 1 Acre / 6 Plots', price: '₦9,000,000' }
       ])
       setBenefits([
         'Motorable Road Network',
